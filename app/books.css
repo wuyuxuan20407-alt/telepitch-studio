@@ -1,0 +1,303 @@
+.monthBar,
+.bookControls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.monthBar {
+  margin-bottom: var(--gutter);
+  justify-content: space-between;
+  padding: 14px var(--inset);
+  font-size: 13px;
+  color: var(--muted);
+}
+.monthBar b {
+  padding-left: 4px;
+  color: var(--ink);
+  font-size: 16px;
+}
+.monthBar h2 {
+  font-size: 16px;
+  color: var(--ink);
+}
+.monthBar select,
+.bookControls select,
+.bookControls input {
+  padding: 6px 9px;
+  min-height: 34px;
+  font-size: 13px;
+}
+.bookControls select {
+  max-width: min(230px, 100%);
+}
+.bookControls {
+  margin: 15px 0;
+}
+.bookControls .row {
+  gap: 6px;
+}
+.books,
+.monthBar,
+.bookForm {
+  font-variant-numeric: tabular-nums;
+}
+.books .tabs {
+  gap: 18px;
+  margin: 0;
+  max-width: 100%;
+  overflow: auto;
+  flex-wrap: nowrap;
+}
+.books .tabs button {
+  white-space: nowrap;
+  min-height: 35px;
+}
+.bookControls .tabs,
+.chartSplit .tabs {
+  gap: 0;
+  border: 1px solid #dce3ed;
+  border-radius: 8px;
+  background: white;
+}
+.bookControls .tabs button,
+.chartSplit .tabs button {
+  padding: 6px 12px;
+  border: none;
+  font-size: 13px;
+  border-radius: 0;
+}
+.bookControls .tabs button[aria-pressed='true'],
+.chartSplit .tabs button[aria-pressed='true'] {
+  background: #e8efff;
+  color: #174dc8;
+}
+.bookSaved {
+  color: #174dc8;
+  font-size: 13px;
+}
+.summaryBook {
+  margin-bottom: var(--gutter);
+}
+.bookStats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.bookStats > div {
+  border-left: var(--edge);
+  padding-left: clamp(10px, 2vw, 32px);
+  color: var(--muted);
+  font-size: 13px;
+}
+.bookStats > div:first-child {
+  border: 0;
+  padding-left: 0;
+}
+.bookStats small {
+  font-size: 14px;
+  color: #4c5a70;
+}
+.bookStats b {
+  display: block;
+  margin: 5px 0;
+  font-size: clamp(22px, 2vw, 30px);
+  line-height: 1.35;
+  letter-spacing: -0.6px;
+  color: #12223d;
+  overflow-wrap: anywhere;
+}
+.bookStats > div:last-child b {
+  color: #2054cf;
+}
+.chartSplit {
+  border-top: var(--edge);
+  margin-top: 19px;
+  padding-top: 16px;
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 24px;
+}
+.chartSplit h3 {
+  font-size: 15px;
+}
+.chartSplit small {
+  font-size: 12px;
+}
+.chartSplit > div {
+  min-width: 0;
+}
+.reconcile {
+  display: grid;
+  gap: 9px;
+  align-content: center;
+  background: #f6f8fc;
+  border-radius: 10px;
+  padding: 15px 20px;
+  font-size: 14px;
+}
+.bars {
+  display: flex;
+  justify-content: space-between;
+  height: 89px;
+  gap: 2px;
+  border-bottom: var(--edge);
+  margin: 12px 0 24px;
+}
+.bars > div {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  align-items: end;
+}
+.bars i {
+  display: block;
+  background: #a6c6fb;
+  border-radius: 4px 4px 0 0;
+  width: min(58%, 34px);
+  position: relative;
+  min-height: 2px;
+}
+.bars em {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #336aea;
+  border-radius: 3px 3px 0 0;
+}
+.bars b,
+.bars small {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font: 11px/1.4 system-ui;
+  white-space: nowrap;
+}
+.bars small {
+  bottom: -19px;
+}
+.bars b {
+  top: -16px;
+}
+.books table {
+  min-width: 650px;
+  font-size: 13px;
+}
+.books td,
+.books th {
+  padding: 11px 9px;
+  white-space: nowrap;
+}
+.books td small {
+  display: block;
+  margin-top: 4px;
+}
+.books tbody tr:hover {
+  background: #f7faff;
+}
+.books .dangerText {
+  color: #ba500d;
+}
+.bookForm,
+.adjust,
+.calc {
+  display: grid;
+  gap: 14px;
+}
+.bookForm label,
+.calc label {
+  min-width: 0;
+  font-size: 14px;
+}
+.bookForm .hint {
+  font-size: 14px;
+}
+.bookForm .warn {
+  margin: 0;
+}
+.calc,
+.adjust {
+  margin-top: var(--gutter);
+}
+.calcFields {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.calc .bookStats {
+  padding: 16px;
+  background: #f6f8fc;
+  border-radius: 10px;
+}
+.calc > .outline {
+  justify-content: start;
+  text-align: left;
+  white-space: normal;
+}
+.adjust textarea {
+  min-height: 70px;
+  padding: 10px 13px;
+  resize: vertical;
+}
+.adjust p,
+.adjust .hint {
+  margin: 0;
+}
+.adjust summary {
+  cursor: pointer;
+}
+.adjust details {
+  border-top: var(--edge);
+  padding-top: 12px;
+}
+@container (max-width:780px) {
+  .chartSplit {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .bookStats,
+  .calcFields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bookStats > div:nth-child(odd) {
+    padding-left: 0;
+    border: 0;
+  }
+  .monthBar {
+    gap: 10px;
+  }
+  .monthBar .row {
+    width: 100%;
+  }
+}
+@container (max-width:460px) {
+  .books .tabs {
+    gap: 8px;
+  }
+  .books .tabs button {
+    font-size: 13px;
+  }
+  .bookControls .tabs,
+  .chartSplit .tabs {
+    gap: 0;
+  }
+  .bookControls input[type='date'] {
+    padding: 4px;
+    width: 126px;
+  }
+  .bookControls {
+    gap: 8px;
+  }
+  .bars small {
+    font-size: 10px;
+  }
+  .calcFields {
+    grid-template-columns: 1fr;
+  }
+  .bookStats small {
+    font-size: 12px;
+  }
+}

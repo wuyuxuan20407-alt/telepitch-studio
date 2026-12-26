@@ -1,0 +1,247 @@
+.gallery .head {
+  margin-bottom: 16px;
+}
+.galleryBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid #dce3ed;
+  margin-bottom: var(--gutter);
+}
+.galleryBar .tabs {
+  border: 0;
+  margin: 0 0 -1px;
+  gap: 26px;
+}
+.galleryBar .tabs button {
+  font-size: 15px;
+  padding: 9px 0 13px;
+}
+.galleryBar small {
+  margin: 0;
+}
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gutter);
+}
+.galleryCard {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border: var(--edge);
+  border-radius: var(--round);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.galleryArt {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  position: relative;
+  height: clamp(280px, min(42cqw, 50svh), 490px);
+  background-color: #edf0f6;
+  border-radius: 0;
+}
+.galleryArt[data-tone='campus'] {
+  background-color: #deedf4;
+}
+.galleryArt[data-tone='business'] {
+  background-color: #e3e7ed;
+}
+.galleryArt[data-tone='tech'] {
+  background-color: #d9e1f7;
+}
+.galleryArt img,
+.galleryArt canvas {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  display: block;
+  width: auto;
+  height: 87%;
+  max-width: 88%;
+  aspect-ratio: 9/16;
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow:
+    0 1px 2px #1b345723,
+    0 7px 18px #1b345719;
+}
+.galleryArt canvas:not([data-state='ready']) {
+  visibility: hidden;
+}
+.galleryArt:focus-visible {
+  outline-offset: -4px;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .galleryArt img,
+  .galleryArt canvas {
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  .galleryArt:hover :is(img, canvas) {
+    transform: translateY(-2px) scale(1.018);
+    box-shadow:
+      0 3px 5px #1b345720,
+      0 11px 22px #1b345727;
+  }
+}
+.galleryStatus {
+  text-align: center;
+  padding: 12px;
+  color: #52637b;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.galleryStatus svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin: 0 auto 12px;
+}
+.galleryInfo {
+  padding: 12px clamp(12px, 1.65cqw, 24px) 17px;
+  flex: 1;
+  min-width: 0;
+}
+.galleryInfo h3 {
+  font-size: 16px;
+}
+.galleryInfo h3 button {
+  font-weight: inherit;
+}
+.galleryInfo small {
+  margin-top: 0;
+}
+.galleryRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.galleryRow .link,
+.gallerySubhead .link {
+  gap: 4px;
+  min-height: 26px;
+  white-space: nowrap;
+}
+.galleryRow .link svg,
+.gallerySubhead .link svg {
+  width: 15px;
+  height: 15px;
+}
+.galleryHeart {
+  margin-right: -6px;
+  width: 32px;
+  height: 32px;
+  color: #68768e;
+}
+.gallery button.galleryHeart:hover,
+.galleryHeart[aria-pressed='true'] {
+  color: #da3a56;
+}
+.gallery button.galleryHeart:hover {
+  background-color: #fff1f3;
+}
+.galleryActions {
+  margin-top: 13px;
+  padding-top: 10px;
+  border-top: var(--edge);
+  font-size: 13px;
+}
+.gallerySubhead {
+  margin: 26px 0 14px;
+}
+.galleryRecent,
+.galleryEmpty {
+  border: var(--edge);
+  border-radius: var(--round);
+  background: white;
+  box-shadow: var(--shadow);
+}
+.galleryRecent {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 21px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.galleryRecent svg,
+.galleryEmpty svg {
+  color: #8195b1;
+}
+.galleryEmpty {
+  text-align: center;
+  padding: 72px 20px;
+}
+.galleryEmpty > svg {
+  width: 32px;
+  height: 32px;
+  margin-bottom: 15px;
+}
+.galleryEmpty p {
+  margin: 7px 0 23px;
+  color: var(--muted);
+}
+@container (max-width: 820px) {
+  .galleryInfo .galleryRow small {
+    display: none;
+  }
+  .galleryActions {
+    flex-wrap: wrap;
+  }
+  .galleryBar small {
+    font-size: 12px;
+  }
+}
+@container (max-width: 620px) {
+  .galleryBar {
+    flex-direction: column;
+    align-items: stretch;
+    border: 0;
+  }
+  .galleryBar .tabs {
+    border-bottom: var(--edge);
+    gap: 20px;
+  }
+  .galleryGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .galleryCard {
+    flex-direction: row;
+    align-items: center;
+  }
+  .galleryArt {
+    width: 40%;
+    height: auto;
+    aspect-ratio: 3/4;
+    max-width: 162px;
+    align-self: stretch;
+  }
+  .galleryInfo {
+    padding: 14px;
+  }
+  .galleryRow:last-child {
+    flex-direction: column;
+    align-items: start;
+    gap: 13px;
+  }
+  .galleryActions {
+    border: 0;
+    padding: 0;
+    gap: 8px;
+  }
+  .galleryInfo .galleryRow small {
+    display: block;
+  }
+  .galleryArt img,
+  .galleryArt canvas {
+    height: auto;
+    width: 65%;
+  }
+}

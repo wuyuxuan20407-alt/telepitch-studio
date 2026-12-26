@@ -1,0 +1,460 @@
+/* One composer, shared by the dashboard and the page-aware side panel. */
+.assistEntry {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: var(--gutter);
+  padding: 10px 12px 10px var(--inset);
+  background: #fff;
+  border: 1px solid #d5e0f5;
+  box-shadow: var(--shadow);
+  border-radius: var(--round);
+}
+.assistEntry:focus-within,
+.assistCompose form:focus-within {
+  border-color: #82a4f4;
+  box-shadow: 0 0 0 3px #275ce80e;
+}
+.assistEntry label {
+  flex-direction: row;
+  align-items: center;
+  color: #234785;
+  font-weight: 610;
+  white-space: nowrap;
+}
+.assistEntry label svg,
+.assistHeader h2 svg {
+  color: var(--accent);
+}
+.assistEntry input {
+  flex: 1;
+  border: 0;
+  border-left: var(--edge);
+  border-radius: 0;
+  padding: 0 0 0 16px;
+  min-height: 24px;
+  box-shadow: none;
+}
+.assistEntry button.primary {
+  font-size: 13px;
+  min-height: 36px;
+  padding: 7px 14px;
+}
+.assistEntry button svg {
+  width: 16px;
+  height: 16px;
+}
+@container (max-width: 620px) {
+  .assistEntry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 10px;
+    padding: 12px 14px;
+  }
+  .assistEntry label {
+    grid-column: 1/-1;
+  }
+  .assistEntry input {
+    width: 100%;
+    border: 0;
+    padding: 0;
+    font-size: 13px;
+  }
+  .assistEntry button.primary {
+    padding-inline: 10px;
+  }
+}
+
+.drawer.assist {
+  --pad: clamp(16px, 1.4vw, 24px);
+  padding: 0;
+  gap: 0;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: calc(100dvh - var(--bar));
+  width: clamp(386px, 31vw, 484px);
+  flex: none;
+  overflow: hidden;
+  color: #283652;
+}
+.assist small {
+  font-size: 12px;
+}
+.assistHeader {
+  padding: 16px var(--pad) 13px;
+  border-bottom: var(--edge);
+  max-height: 32dvh;
+  overflow: auto;
+}
+.assistHeader h2,
+.assistRange {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.assistHeader h2 {
+  font-size: 16px;
+  color: var(--ink);
+}
+.assistHeader .row {
+  gap: 8px;
+}
+.assistHeader button {
+  padding: 4px;
+  color: #566782;
+}
+.assistReset {
+  font-size: 13px;
+  gap: 3px;
+}
+.assistReset svg {
+  width: 16px;
+  height: 16px;
+}
+.assistRange {
+  font-size: 12px;
+  flex-wrap: wrap;
+  color: #54647f;
+  margin-top: 10px;
+}
+.assistRange span:first-child,
+.assistRange span:nth-child(2),
+.assistRange select {
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  min-height: 0;
+  border: 1px solid #e6ecf3;
+  background: #f6f8fb;
+}
+.assistRange select {
+  padding-inline: 6px;
+  color: #2658bc;
+  border-color: #cdddf7;
+  background: #f3f7ff;
+}
+.assistRange span:last-child {
+  margin-left: auto;
+  max-width: 100%;
+}
+.assistHeader small {
+  margin-top: 8px;
+}
+.assistStream {
+  position: relative;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: var(--pad);
+  line-height: 1.7;
+  scrollbar-width: thin;
+  scroll-padding-top: var(--pad);
+}
+.assistStream h3 {
+  font-size: 16px;
+  color: var(--ink);
+}
+.assistStream > p {
+  font-size: 13px;
+  color: #5f6e88;
+}
+.assistExamples {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0;
+}
+.assistExamples button {
+  justify-content: space-between;
+  text-align: left;
+  padding: 11px 12px;
+  border: var(--edge);
+  border-radius: 9px;
+  font-weight: 500;
+  font-size: 13px;
+}
+.assistExamples button:hover {
+  background: #f6f9ff;
+}
+.assistExamples svg {
+  color: var(--accent);
+  width: 16px;
+}
+.assistManual {
+  border-top: var(--edge);
+  margin-top: 18px;
+  padding-top: 14px;
+  font-size: 13px;
+}
+.assistManual label {
+  margin-top: 12px;
+}
+.assistTurn {
+  margin-bottom: 20px;
+  display: flow-root;
+}
+.assistUser,
+.assistAnswer,
+.assistTrace small {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.assistUser {
+  width: fit-content;
+  max-width: 93%;
+  margin: 0 0 14px auto;
+  padding: 10px 14px;
+  background: #edf3ff;
+  color: #1f4485;
+  border-radius: 12px 12px 3px;
+}
+.assistTrace,
+.assistPlan details {
+  font-size: 12px;
+  color: #667691;
+  margin-top: 9px;
+}
+.assistTrace summary svg {
+  width: 15px;
+  height: 15px;
+  vertical-align: -3px;
+}
+.assistTrace > div {
+  margin-top: 8px;
+  padding-left: 12px;
+  border-left: 2px solid #dce6f8;
+}
+.assistTrace b {
+  color: #415470;
+}
+.assistTrace small {
+  margin-top: 0;
+}
+.assistTurn button.link {
+  margin-top: 10px;
+}
+.assistCompose {
+  padding: 12px var(--pad) max(12px, env(safe-area-inset-bottom));
+  background: #fff;
+  border-top: var(--edge);
+  font-size: 12px;
+  color: var(--muted);
+}
+.assistCompose > .spread {
+  margin-bottom: 9px;
+}
+.assistCompose > .spread button {
+  color: var(--accent);
+}
+.assistCompose form {
+  border: 1px solid #cbd6e8;
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.assistCompose textarea {
+  resize: none;
+  margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+  line-height: 1.55;
+  font-size: 14px;
+  color: var(--ink);
+  box-shadow: none;
+}
+.assistCompose button.primary {
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 13px;
+  gap: 4px;
+}
+.assistCompose button svg {
+  width: 16px;
+  height: 16px;
+}
+.assistCompose small {
+  text-align: center;
+  margin-top: 8px;
+  font-size: 11px;
+}
+.assistPlan {
+  border: 1px solid #dce4f2;
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 13px;
+}
+.assistPlanTitle {
+  background: #eff5ff;
+  color: #465e89;
+  padding: 13px;
+  font-size: 12px;
+}
+.assistPlanTitle b {
+  color: #2b5ecc;
+}
+.assistPlanTitle svg {
+  width: 15px;
+  height: 15px;
+  vertical-align: -3px;
+}
+.assistPlanTitle h3 {
+  margin: 6px 0 2px;
+}
+.assistSection {
+  padding: 14px;
+  border-top: var(--edge);
+}
+.assistSection p {
+  margin: 7px 0;
+}
+.assistTargets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0 0 12px;
+}
+.assistTargets dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+.assistTargets dd {
+  font-weight: 620;
+  font-size: 16px;
+  color: #183970;
+  margin: 0;
+}
+.assistPlan ol {
+  margin: 8px 0;
+  list-style: none;
+  padding: 0;
+}
+.assistPlan li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: var(--edge);
+  color: #4d5d79;
+}
+.assistPlan li b {
+  color: var(--ink);
+}
+.assistPlan li time {
+  color: var(--accent);
+}
+.assistRisk {
+  font-size: 13px;
+  background: #fff7ea;
+  color: #895423;
+  border-radius: 7px;
+  padding: 9px 11px;
+  margin-top: 12px;
+}
+.assistDecisions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.assistDecisions button.primary,
+.assistDecisions button.outline {
+  padding: 6px 10px;
+  min-height: 34px;
+  gap: 4px;
+}
+.assistDecisions svg {
+  width: 15px;
+  height: 15px;
+}
+.assistDecisions button:first-child {
+  margin-right: auto;
+  color: #596984;
+}
+@media (max-width: 1100px) {
+  .drawer.assist {
+    width: min(430px, 100vw);
+    height: 100dvh;
+    max-height: 100dvh;
+  }
+}
+@media (max-width: 430px) {
+  .assistDecisions button svg {
+    display: none;
+  }
+  body:has(.drawer.assist) {
+    overflow: hidden;
+  }
+}
+@media (max-width: 360px) {
+  .assistDecisions {
+    gap: 5px;
+  }
+  .assistDecisions button.primary,
+  .assistDecisions button.outline {
+    padding: 5px 8px;
+  }
+  .assistSection {
+    padding: 10px;
+  }
+}
+@media (max-height: 600px) {
+  .assistHeader {
+    padding-block: 8px;
+    max-height: 24dvh;
+  }
+  .assistCompose {
+    padding-block: 8px;
+  }
+  .assistCompose small {
+    display: none;
+  }
+  .assistCompose textarea {
+    height: 24px;
+    min-height: 24px;
+  }
+}
+
+.assistReview {
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+.assistReview progress {
+  display: block;
+  width: 100%;
+  height: 5px;
+  margin: 10px 0 2px;
+}
+.assistReview .assistTargets {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 9px;
+}
+.assistReview .assistTargets dd {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.assistReview dd small {
+  font-weight: 400;
+  margin-top: 2px;
+}
+.reviewPrompts {
+  display: flex;
+  gap: 4px 16px;
+  flex-wrap: wrap;
+}
+.reviewPrompts .link {
+  font-size: 13px;
+}
+.reviewDecision {
+  display: grid;
+  gap: 9px;
+}
+.reviewDecision p,
+.reviewDecision small,
+.reviewDecision .hint {
+  margin: 0;
+}
+.reviewDecision .row {
+  gap: 8px;
+}
+.reviewDecision .row button {
+  min-height: 34px;
+  font-size: 13px;
+  padding: 6px 12px;
+}

@@ -1,0 +1,495 @@
+/* Navigation and work surfaces */
+:root {
+  --rail: clamp(198px, 16.5vw, 246px);
+  --paper: #fff;
+  --bar: 64px;
+  --gutter: clamp(16px, 1.5vw, 24px);
+  --inset: clamp(18px, 1.75vw, 28px);
+  --shadow: 0 1px 3px #20386406, 0 4px 12px #20386403;
+  --edge: 1px solid #e4e9f1;
+  --round: 14px;
+}
+.appShell {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  grid-template-rows: var(--bar) minmax(0, 1fr);
+  min-height: 100dvh;
+}
+.mini {
+  --rail: 76px;
+}
+.rail {
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  grid-row: 1/3;
+  background: #121e36;
+  color: white;
+  padding: 0 14px 16px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #34445b transparent;
+}
+.brand {
+  min-height: 82px;
+  justify-content: flex-start;
+  font-size: 21px;
+  gap: 11px;
+  font-weight: 690;
+  padding: 0 10px;
+  letter-spacing: 0.4px;
+}
+.rail .brand:hover {
+  color: white;
+}
+.brand svg {
+  width: 35px;
+  height: 35px;
+}
+.links {
+  display: grid;
+  gap: 6px;
+  margin: 14px 0 23px;
+}
+.links button,
+.guideLink,
+.recents button,
+.profile {
+  display: flex;
+  justify-content: flex-start;
+  gap: 13px;
+  width: 100%;
+  font-weight: 480;
+  padding: 12px 15px;
+  border-radius: 9px;
+  font-size: 15px;
+  color: #c6d1e5;
+}
+.links button svg {
+  width: 19px;
+  height: 19px;
+}
+.rail button:not(.brand):not(:disabled):hover {
+  color: #fff;
+  background: #223451;
+}
+.links button[aria-current],
+.rail .links button[aria-current]:hover {
+  color: white;
+  background: #2f63eb;
+  font-weight: 605;
+}
+.links button:disabled {
+  color: #7c8aa4;
+}
+.links button:disabled svg:last-child {
+  height: 13px;
+  width: 13px;
+  margin-left: auto;
+}
+.links em {
+  font-size: 11px;
+  font-weight: 650;
+  font-style: normal;
+  margin-left: auto;
+  border-radius: 6px;
+  padding: 0 6px;
+  background: #ffffff21;
+}
+.recents {
+  border-top: 1px solid #ffffff15;
+  padding: 21px 0;
+}
+.recents small {
+  font-size: 12px;
+  color: #8494b1;
+  margin: 0 0 10px 15px;
+}
+.recents button,
+.guideLink {
+  font-size: 13px;
+  color: #b1bfd9;
+  padding-block: 10px;
+  gap: 11px;
+}
+.recents i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #95a0ba;
+  flex: none;
+}
+.recents i.live {
+  background: #80a6ff;
+}
+.recents .chosen {
+  background: #1d2e4c;
+  color: white;
+}
+.recents span,
+.profile span {
+  text-align: left;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.railFoot {
+  margin-top: auto;
+  padding-top: 25px;
+}
+.profile {
+  align-items: center;
+  margin-top: 12px;
+  border-top: 1px solid #ffffff18;
+  padding: 17px 10px 4px;
+  border-radius: 0;
+  gap: 11px;
+  font-size: 14px;
+  color: white;
+}
+.profile strong {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  background: #dce7ff;
+  color: #2448ac;
+  font-size: 15px;
+  flex: none;
+}
+.profile small {
+  margin: 0;
+  font-size: 11px;
+  color: #91a1be;
+}
+.profile svg {
+  margin-left: auto;
+  width: 15px;
+}
+.mini .rail span,
+.mini .recents,
+.mini .links em,
+.mini .links button:disabled svg:last-child,
+.mini .profile svg {
+  display: none;
+}
+.mini .rail button {
+  justify-content: center;
+  padding-inline: 0;
+}
+.topbar {
+  grid-column: 2;
+  background: white;
+  border-bottom: var(--edge);
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  padding: 0 var(--gap);
+  flex-wrap: nowrap;
+}
+.topbar .row {
+  gap: 18px;
+  flex-wrap: nowrap;
+}
+.collapse,
+.mobileMenu,
+.icon {
+  width: 32px;
+  height: 32px;
+  color: #627087;
+}
+.collapse {
+  width: auto;
+  padding-right: 19px;
+  border-right: 1px solid #e0e6ee;
+  border-radius: 0;
+  height: 22px;
+}
+.collapse svg {
+  width: 20px;
+  height: 20px;
+}
+.mobileMenu {
+  display: none;
+}
+.seg {
+  background: #f1f4f9;
+  border-radius: 9px;
+  gap: 2px;
+  padding: 4px;
+}
+.seg button {
+  font-size: 13px;
+  color: #64718a;
+  border-radius: 6px;
+  padding: 5px 13px;
+  font-weight: 530;
+  white-space: nowrap;
+}
+.seg svg,
+.assistantToggle svg,
+.finder svg,
+button.primary svg,
+button.outline svg,
+.link svg {
+  width: 16px;
+  height: 16px;
+}
+.seg [aria-pressed='true'] {
+  color: var(--accent);
+  background: #fff;
+  box-shadow:
+    0 1px 4px #2f455126,
+    0 0 0 1px #dce3f055;
+  font-weight: 620;
+}
+.finder {
+  height: 36px;
+  background: #f5f7fb;
+  padding: 0 9px 0 12px;
+  border-radius: 8px;
+  gap: 8px;
+  font-weight: 430;
+  color: #78859d;
+  font-size: 13px;
+  border: 1px solid transparent;
+}
+.finder kbd {
+  margin-left: 32px;
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  font: 500 11px/1 system-ui;
+  background: white;
+  border: var(--edge);
+  padding: 4px 5px;
+  border-radius: 5px;
+}
+.finder kbd svg {
+  width: 11px;
+  height: 11px;
+}
+.assistantToggle {
+  font-size: 13px;
+  border: 1px solid #dce2ed;
+  padding: 7px 12px;
+  border-radius: 8px;
+  height: 36px;
+  white-space: nowrap;
+}
+.assistantToggle[aria-expanded='true'] {
+  background: var(--tint);
+  border-color: #c8dafa;
+  color: var(--accent);
+}
+.assistantToggle:hover,
+.finder:hover {
+  border-color: #cbd9f6;
+}
+.base {
+  min-width: 0;
+  grid-column: 2;
+}
+button.primary:not(:disabled) {
+  box-shadow:
+    inset 0 1px #ffffff26,
+    0 2px 4px #204bb121;
+}
+button.outline {
+  box-shadow: 0 1px 2px #20386408;
+}
+button:not(:disabled):active {
+  transform: translateY(1px);
+}
+button.link {
+  font-size: 13px;
+}
+.drawer {
+  top: var(--bar);
+  max-height: calc(100dvh - var(--bar));
+  background: #fff;
+  min-height: calc(100dvh - var(--bar));
+  border-left: var(--edge);
+  box-shadow: -6px 0 34px #18376404;
+}
+.drawer .questions .outline {
+  font-size: 12px;
+}
+.pop {
+  padding: 0;
+  border-radius: 17px;
+  border: none;
+  box-shadow: 0 22px 110px #06143333;
+  width: min(485px, 94vw);
+  max-height: 86dvh;
+  color: var(--ink);
+  outline: none;
+}
+.pop::backdrop {
+  background: #10214255;
+  backdrop-filter: blur(3px);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.popBody {
+  padding: 22px 24px;
+}
+.popBody > .spread {
+  margin-bottom: 16px;
+}
+.popBody > .foot {
+  margin-bottom: 0;
+  padding-top: 18px;
+}
+.popBody small {
+  font-size: 12px;
+}
+.popBody .icon:hover,
+.weekNav button:not(:disabled):hover {
+  background: #edf2fb;
+}
+.findInput {
+  position: relative;
+}
+.findInput > svg {
+  position: absolute;
+  left: 13px;
+  color: var(--muted);
+}
+.findInput input {
+  padding-left: 42px;
+  width: 100%;
+}
+.hits {
+  max-height: 50dvh;
+  overflow: auto;
+}
+.hits > small {
+  margin: 19px 0 6px;
+}
+.hits button {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 11px 8px;
+  text-align: left;
+  gap: 8px;
+}
+.hits button small {
+  margin: 0 0 0 auto;
+  white-space: nowrap;
+}
+.hits svg:last-child {
+  width: 14px;
+}
+.hits button:hover,
+.mobileNav button:not(:disabled):hover {
+  background: var(--canvas);
+}
+.guide p {
+  margin: 4px 0 16px;
+}
+.guide small {
+  padding: 12px;
+  background: var(--canvas);
+  border-radius: 8px;
+}
+.mobileNav button:not(:disabled, [aria-current]) {
+  color: var(--ink);
+}
+.mobileNav .profile {
+  border-top: var(--edge);
+}
+.mobileNav .profile small {
+  color: var(--muted);
+}
+.mobileNav .links {
+  margin: 5px 0;
+}
+@media (max-width: 1100px) {
+  .drawer {
+    min-height: 100dvh;
+    top: 0;
+    box-shadow: -10px 0 44px #20386418;
+  }
+}
+@media (max-width: 950px) {
+  .appShell {
+    display: block;
+  }
+  .rail,
+  .collapse {
+    display: none;
+  }
+  .mobileMenu {
+    display: flex;
+  }
+  .topbar {
+    height: var(--bar);
+  }
+}
+@media (max-width: 720px) {
+  .topbar .row {
+    gap: 8px;
+  }
+  .topbar {
+    padding: 0 12px;
+    gap: 6px;
+  }
+  .finder span,
+  .finder kbd,
+  .assistantToggle span {
+    display: none;
+  }
+  .finder,
+  .assistantToggle {
+    background: white;
+    width: 33px;
+    height: 34px;
+    padding: 0;
+    border-color: transparent;
+  }
+  .finder svg,
+  .assistantToggle svg {
+    height: 19px;
+    width: 19px;
+  }
+  .seg button {
+    font-size: 13px;
+    padding-inline: 9px;
+  }
+  .seg svg {
+    display: none;
+  }
+  :root {
+    --bar: 56px;
+    --inset: 16px;
+    --gap: 14px;
+    --gutter: 14px;
+    --round: 12px;
+  }
+}
+@media (max-width: 350px) {
+  .topbar .row {
+    gap: 2px;
+  }
+  .seg button {
+    padding-inline: 5px;
+  }
+}
+
+.modelSettings {
+  display: grid;
+  gap: 16px;
+}
+.modelSettings select {
+  width: 100%;
+  margin-top: 6px;
+}
+.modelSettings small {
+  line-height: 1.65;
+  color: var(--muted);
+}
